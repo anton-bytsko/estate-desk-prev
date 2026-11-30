@@ -1,0 +1,15 @@
+server:
+  port: 8082
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: never
+  mvc:
+    problemdetails:
+      enabled: true
+app:
+  jwt-secret: ${JWT_SECRET}

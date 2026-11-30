@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.idea/
+*.iml
+target/
+node_modules/
+dist/
+backups/
+*.dump
+*.log

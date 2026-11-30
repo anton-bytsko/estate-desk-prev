@@ -1,0 +1,21 @@
+server:
+  port: 8081
+spring:
+  http:
+    client:
+      factory: jdk
+      connect-timeout: 4s
+      read-timeout: 8s
+      redirects: dont-follow
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: never
+  mvc:
+    problemdetails:
+      enabled: true
+app:
+  jwt-secret: ${JWT_SECRET}
