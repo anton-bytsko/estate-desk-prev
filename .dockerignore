@@ -1,0 +1,15 @@
+**
+!mvnw
+!.mvn/
+!.mvn/**
+!db/
+!db/schema.sql
+!db/application-test.yml
+!auth-service/
+!auth-service/pom.xml
+!auth-service/src/
+!auth-service/src/**
+!core-service/
+!core-service/pom.xml
+!core-service/src/
+!core-service/src/**

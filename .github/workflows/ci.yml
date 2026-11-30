@@ -1,0 +1,42 @@
+name: Verify Estate Desk
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare test settings
+        run: node tools/maintenance.mjs env
+
+      - name: Build and test
+        run: docker compose --progress plain build --no-cache
+
+      - name: Start the application
+        run: docker compose up -d --no-build
+
+      - name: Check the login page and both APIs
+        run: |
+          check_status() {
+            local path=$1 expected=$2 status
+            for attempt in {1..30}; do
+              status=$(curl --silent --max-time 4 --output /dev/null --write-out '%{http_code}' "http://localhost:3000$path") || status=000
+              if [ "$status" = "$expected" ]; then
+                echo "$path returned $status"
+                return 0
+              fi
+              sleep 2
+            done
+            echo "$path returned $status, expected $expected" >&2
+            return 1
+          }
+          check_status /login 200
+          check_status /api/auth/me 401
+          check_status /api/properties 401
+
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --tail 60
